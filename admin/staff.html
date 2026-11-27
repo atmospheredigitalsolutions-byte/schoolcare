@@ -500,6 +500,11 @@ body:has(#loginForm) .back-link { border-top: 1px solid var(--border); }
   </div>
 
   <div class="card">
+    <h2>Pending Applications</h2>
+    <div id="pendingList"></div>
+  </div>
+
+  <div class="card">
     <h2>Current Staff</h2>
     <div id="staffList"></div>
   </div>
@@ -560,10 +565,71 @@ body:has(#loginForm) .back-link { border-top: 1px solid var(--border); }
     if (!membership || !['school_admin', 'super_admin'].includes(membership.role)) { window.location.href = '/admin/login.html'; return }
     schoolId = membership.school_id
 
+    await loadPendingList()
     await loadStaffList()
 
     document.getElementById('loadingState').style.display = 'none'
     document.getElementById('appWrap').style.display = 'block'
+  }
+
+  async function loadPendingList() {
+    const container = document.getElementById('pendingList')
+    const { data, error } = await supabase
+      .from('school_members')
+      .select('id, user_id, users(full_name, email)')
+      .eq('school_id', schoolId)
+      .eq('role', 'pending')
+
+    if (error || !data || data.length === 0) {
+      container.innerHTML = '<p class="empty-note">No pending teacher applications right now.</p>'
+      return
+    }
+
+    container.innerHTML = data.map(m => `
+      <div class="staff-row" data-id="${m.id}" data-user="${m.user_id}">
+        <div>
+          <div class="name">${m.users?.full_name || 'Unnamed'}</div>
+          <div class="email">${m.users?.email || ''}</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-shrink:0;">
+          <button type="button" class="btn-admit approve-btn" style="padding:9px 14px; font-size:13px;">Approve</button>
+          <button type="button" class="btn-reject reject-btn" style="padding:9px 14px; font-size:13px;">Reject</button>
+        </div>
+      </div>
+    `).join('')
+
+    container.querySelectorAll('.staff-row').forEach(row => {
+      const memberId = row.dataset.id
+      const userId = row.dataset.user
+      const approveBtn = row.querySelector('.approve-btn')
+      const rejectBtn = row.querySelector('.reject-btn')
+      approveBtn.addEventListener('click', () => { approveBtn.disabled = true; rejectBtn.disabled = true; approveTeacher(memberId, userId) })
+      rejectBtn.addEventListener('click', () => { approveBtn.disabled = true; rejectBtn.disabled = true; rejectApplication(memberId) })
+    })
+  }
+
+  async function approveTeacher(memberId, userId) {
+    const { error: updateError } = await supabase.from('school_members').update({ role: 'teacher' }).eq('id', memberId)
+    if (updateError) { showMessage('Could not approve: ' + updateError.message, 'error'); await loadPendingList(); return }
+
+    await supabase.from('users').update({ role: 'teacher' }).eq('id', userId)
+
+    const { data: existingTeacher } = await supabase.from('teachers').select('id').eq('user_id', userId).eq('school_id', schoolId).maybeSingle()
+    if (!existingTeacher) {
+      const res = await supabase.from('teachers').insert({ user_id: userId, school_id: schoolId })
+      if (res.error) { showMessage('Approved, but could not create the teacher record: ' + res.error.message, 'error') }
+    }
+
+    showMessage('Teacher approved. They can sign in now.', 'success')
+    await loadPendingList()
+    await loadStaffList()
+  }
+
+  async function rejectApplication(memberId) {
+    const { error } = await supabase.from('school_members').delete().eq('id', memberId)
+    if (error) { showMessage('Could not reject: ' + error.message, 'error'); await loadPendingList(); return }
+    showMessage('Application rejected.', 'success')
+    await loadPendingList()
   }
 
   async function loadStaffList() {
@@ -572,6 +638,7 @@ body:has(#loginForm) .back-link { border-top: 1px solid var(--border); }
       .from('school_members')
       .select('role, user_id, users(full_name, email)')
       .eq('school_id', schoolId)
+      .neq('role', 'pending')
 
     if (error || !data || data.length === 0) {
       container.innerHTML = '<p class="empty-note">No staff records yet.</p>'
@@ -651,6 +718,7 @@ body:has(#loginForm) .back-link { border-top: 1px solid var(--border); }
       document.getElementById('foundBox').classList.remove('show')
       document.getElementById('searchEmail').value = ''
       foundUser = null
+      await loadPendingList()
       await loadStaffList()
     }
   })
