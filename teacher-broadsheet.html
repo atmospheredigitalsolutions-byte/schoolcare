@@ -294,6 +294,55 @@ thead th { background: var(--navy); color: #fff; }
 
 @media (max-width: 999px) { .welcome { padding: 24px 20px; border-radius: 20px; } .wrap { padding-top: 24px; } }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } .nav-drawer .nav-drawer-links a { opacity: 1; transform: none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* ===== BROADSHEET: modern scoreboard ===== */
+.ctl { padding: 20px; display: grid; gap: 14px; }
+.chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 4px; }
+@media (min-width: 760px) { .chips { grid-template-columns: repeat(4, 1fr); } }
+.chipst { position: relative; overflow: hidden; border-radius: 18px; padding: 14px 16px 16px; background: #fff; border: 1px solid rgba(16,27,61,.07); box-shadow: var(--shadow-1); font-size: 12.5px; color: var(--muted); }
+.chipst b { font-size: 26px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.chipst::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--ac, var(--navy)); }
+.chipst:nth-child(1) { --ac: #3B5BDB; } .chipst:nth-child(2) { --ac: var(--gold); } .chipst:nth-child(3) { --ac: #2E9E5B; } .chipst:nth-child(4) { --ac: #D6453D; }
+.chipst .pg { display: block; height: 5px; margin-top: 10px; border-radius: 9px; background: rgba(59,91,219,.14); overflow: hidden; }
+.chipst .pg i { display: block; height: 100%; width: var(--w); border-radius: 9px; background: linear-gradient(90deg, #3B5BDB, #6C8CFF); animation: grow .9s var(--ease) both; }
+
+.bar { padding: 10px 12px 10px 16px; border-radius: 18px; background: rgba(255,255,255,.85); border: 1px solid rgba(16,27,61,.07); box-shadow: var(--shadow-1); position: sticky; top: 8px; z-index: 6; backdrop-filter: blur(12px); }
+.state { display: inline-flex; align-items: center; gap: 8px; }
+.state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.state.ok::before { background: var(--green); box-shadow: 0 0 0 4px rgba(46,125,50,.18); } .state.work::before { background: #d98a1f; animation: pulse2 1s infinite; } .state.bad::before { background: var(--red); }
+@keyframes pulse2 { 50% { transform: scale(1.7); opacity: .4; } }
+.btn-small { border-radius: 999px; min-height: 40px; padding: 0 16px; background: #fff; }
+.table-hint { padding: 0 4px; }
+
+.sheet-wrap { border-radius: 22px; padding: 0; overflow-x: auto; box-shadow: var(--shadow-2); }
+table.sheet { min-width: 780px; border-collapse: separate; border-spacing: 0; }
+.sheet thead th { background: #F3F5FB; color: var(--navy); font-size: 12.5px; font-weight: 700; padding: 15px 12px; border-bottom: 1px solid #E3E7F2; text-align: center; }
+.sheet thead th:nth-child(2), .sheet thead th:nth-child(8) { text-align: left; }
+.sheet thead th small { color: var(--muted); }
+.sheet td { padding: 10px 12px; border-bottom: 1px solid #EEF0F6; text-align: center; vertical-align: middle; }
+.sheet tbody tr:last-child td { border-bottom: none; }
+.sheet tbody tr { transition: background .2s, transform .2s; }
+.sheet tbody tr:hover td { background: #F7F8FD; }
+.sheet tbody tr { animation: rowIn .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 30ms); }
+@keyframes rowIn { from { opacity: 0; transform: translateY(8px); } }
+.sheet td.nm { text-align: left; display: table-cell; white-space: nowrap; }
+.sheet td.nm { position: sticky; left: 0; background: #fff; z-index: 2; box-shadow: 8px 0 12px -10px rgba(16,27,61,.25); }
+.sheet thead th:nth-child(2) { position: sticky; left: 0; z-index: 4; box-shadow: 8px 0 12px -10px rgba(16,27,61,.25); }
+.sheet tbody tr:hover td.nm { background: #F7F8FD; }
+.av { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 10px; border-radius: 50%; font-size: 12px; font-weight: 800; color: #fff; vertical-align: middle; background: linear-gradient(135deg, var(--navy), #3B5BDB); }
+tr:nth-child(4n+2) .av { background: linear-gradient(135deg, var(--maroon), #c0485c); } tr:nth-child(4n+3) .av { background: linear-gradient(135deg, #1b7f5a, #38b67f); } tr:nth-child(4n+4) .av { background: linear-gradient(135deg, #b98b2a, #e2be6a); color: var(--navy-deep); }
+.sheet td.nm .nt { font-weight: 700; color: var(--ink); vertical-align: middle; }
+.sheet input.sc { width: 74px; border-radius: 12px; background: #F6F7FB; border: 1.5px solid transparent; font-weight: 600; }
+.sheet input.sc:hover { border-color: #D6DAE6; } .sheet input.sc:focus { background: #fff; border-color: var(--gold); }
+.sheet input.rm { border-radius: 12px; background: #F6F7FB; border-color: transparent; }
+.sheet td.tot { min-width: 92px; } .sheet td.tot b { font-family: var(--serif); font-size: 16px; color: var(--navy); }
+.sheet td.tot .mb { height: 4px; margin: 6px auto 0; width: 56px; border-radius: 4px; background: #E6E9F3; overflow: hidden; } .sheet td.tot .mb i { display: block; height: 100%; border-radius: 4px; background: var(--c, #3B5BDB); transition: width .6s var(--ease); }
+.gr .g { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-weight: 800; font-size: 14px; color: #fff; background: var(--c); box-shadow: 0 6px 12px -6px var(--c); animation: pop .5s var(--spring) both; }
+.g.gA { --c: #2E9E5B; } .g.gB { --c: #3B7BEB; } .g.gC { --c: #E0A21B; } .g.gD { --c: #E5782B; } .g.gE { --c: #8A5CD6; } .g.gF { --c: #D6453D; }
+.medal { display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 10px; font-weight: 800; background: #F1F2F8; color: var(--maroon); }
+.medal.m1 { background: linear-gradient(135deg, #F7D774, #D9A62B); color: #4a3200; } .medal.m2 { background: linear-gradient(135deg, #E7EAF1, #B8BFD0); color: #2c3345; } .medal.m3 { background: linear-gradient(135deg, #EDB98A, #C9824A); color: #4a2610; }
+.guide-card { border-radius: 20px; background: linear-gradient(135deg, #EEF1FC, #FBF6E8); border: 1px solid #DCE2F5; }
+@media print { .av, .chipst .pg, .sheet td.tot .mb { display: none !important; } .sheet td.nm, .sheet thead th:nth-child(2) { position: static; box-shadow: none; } .g { background: none !important; color: #000 !important; box-shadow: none !important; } }
 </style>
 </head>
 <body>
@@ -345,7 +394,7 @@ thead th { background: var(--navy); color: #fff; }
 
   <div class="sheet-wrap">
     <table class="sheet">
-      <thead><tr><th>#</th><th>Student</th><th>Test<small id="hTest"></small></th><th>Exam<small id="hExam"></small></th><th>Total<small id="hTotal"></small></th><th>Pos.</th><th>Remark (optional)</th><th></th></tr></thead>
+      <thead><tr><th>#</th><th>Student</th><th>Test<small id="hTest"></small></th><th>Exam<small id="hExam"></small></th><th>Total<small id="hTotal"></small></th><th>Grade</th><th>Pos.</th><th>Remark (optional)</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
@@ -479,26 +528,30 @@ thead th { background: var(--navy); color: #fff; }
     $('emptyNote').hidden = students.length > 0
     $('rows').innerHTML = students.map((s, i) => {
       const v = scores[s.id]
-      return `<tr data-id="${esc(s.id)}"><td class="n">${i + 1}</td><td class="nm">${esc(nameOf(s))}</td>
+      return `<tr data-id="${esc(s.id)}" style="--i:${Math.min(i, 14)}"><td class="n">${i + 1}</td><td class="nm"><span class="av">${esc(nameOf(s).trim().split(/\s+/).slice(0, 2).map(w => w.charAt(0)).join('').toUpperCase())}</span><span class="nt">${esc(nameOf(s))}</span></td>
         <td><input class="sc" data-f="test" type="number" inputmode="decimal" min="0" max="${maxima.test}" step="0.5" value="${num(v.test)}" aria-label="Test score"></td>
         <td><input class="sc" data-f="exam" type="number" inputmode="decimal" min="0" max="${maxima.exam}" step="0.5" value="${num(v.exam)}" aria-label="Exam score"></td>
-        <td class="tot"></td><td class="pos"></td>
+        <td class="tot"></td><td class="gr"></td><td class="pos"></td>
         <td><input class="rm" data-f="remark" type="text" maxlength="60" placeholder="Optional" value="${esc(v.remark)}"></td><td class="ok"></td></tr>`
     }).join('')
     recompute()
   }
 
+  // display-only grade (percentage of the total mark): A 70+, B 60+, C 50+, D 45+, E 40+, F below 40
+  function gradeOf(p) { return p >= 70 ? { l: 'A', c: '#2E9E5B' } : p >= 60 ? { l: 'B', c: '#3B7BEB' } : p >= 50 ? { l: 'C', c: '#E0A21B' } : p >= 45 ? { l: 'D', c: '#E5782B' } : p >= 40 ? { l: 'E', c: '#8A5CD6' } : { l: 'F', c: '#D6453D' } }
   function recompute() {
     const entered = students.filter(s => scores[s.id].test !== null || scores[s.id].exam !== null)
     const totals = entered.map(s => ({ id: s.id, t: (scores[s.id].test || 0) + (scores[s.id].exam || 0) })).sort((a, b) => b.t - a.t)
     const pos = {}; totals.forEach((x, i) => { pos[x.id] = i > 0 && totals[i - 1].t === x.t ? pos[totals[i - 1].id] : i + 1 })
     document.querySelectorAll('#rows tr').forEach(tr => {
       const id = tr.dataset.id, has = pos[id] !== undefined
-      tr.querySelector('.tot').textContent = has ? num((scores[id].test || 0) + (scores[id].exam || 0)) : '—'
-      tr.querySelector('.pos').textContent = has ? pos[id] : ''
+      const tv = (scores[id].test || 0) + (scores[id].exam || 0), pc = maxima.test + maxima.exam ? tv / (maxima.test + maxima.exam) * 100 : 0, g = gradeOf(pc)
+      tr.querySelector('.tot').innerHTML = has ? '<b>' + num(tv) + '</b><div class="mb"><i style="width:' + Math.min(100, pc) + '%;--c:' + g.c + '"></i></div>' : '—'
+      tr.querySelector('.gr').innerHTML = has ? '<span class="g g' + g.l + '">' + g.l + '</span>' : ''
+      tr.querySelector('.pos').innerHTML = has ? '<span class="medal' + (pos[id] <= 3 ? ' m' + pos[id] : '') + '">' + pos[id] + '</span>' : ''
     })
     const vals = totals.map(x => x.t), max = maxima.test + maxima.exam
-    $('chips').innerHTML = `<div class="chipst"><b>${entered.length} / ${students.length}</b>entered</div>` +
+    $('chips').innerHTML = `<div class="chipst"><b>${entered.length} / ${students.length}</b>entered<span class="pg"><i style="--w:${students.length ? entered.length / students.length * 100 : 0}%"></i></span></div>` +
       `<div class="chipst"><b>${vals.length ? num(vals.reduce((a, b) => a + b, 0) / vals.length) : '—'}</b>class average (of ${max})</div>` +
       `<div class="chipst"><b>${vals.length ? num(Math.max(...vals)) : '—'}</b>highest</div><div class="chipst"><b>${vals.length ? num(Math.min(...vals)) : '—'}</b>lowest</div>`
   }
