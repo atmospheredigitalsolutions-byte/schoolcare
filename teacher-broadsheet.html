@@ -164,6 +164,15 @@ table.sheet { width: 100%; border-collapse: collapse; min-width: 640px; }
   .topbar, .nav-drawer, .bar, .ctl .chips, .msg, .welcome { display: none !important; } body { padding-left: 0 !important; background: #fff; } .wrap { padding: 0 !important; max-width: none; }
   .ctl { border: none; padding: 0 0 8px; } .sheet th { background: #eee !important; color: #000 !important; } .sheet input { border: none; background: none; padding: 0; text-align: left; }
 }
+.guide-card { position: relative; background: var(--navy-tint); border: 1px solid #c9d2ec; padding: 18px 20px; margin-bottom: 16px; }
+.guide-title { font-size: 16px; color: var(--navy); margin-bottom: 10px; }
+.guide-steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; color: var(--ink); line-height: 1.5; }
+.guide-steps li::marker { color: var(--maroon); font-weight: 700; }
+.guide-close { position: absolute; top: 10px; right: 12px; width: 30px; height: 30px; border: none; background: #fff; border-radius: 50%; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+.guide-close:hover { color: var(--maroon); }
+.table-hint { font-size: 13.5px; color: var(--muted); margin: 10px 0; }
+.table-hint span { font-weight: 700; color: var(--navy); }
+.empty-note p { margin: 0 0 8px; } .empty-note p:last-child { margin-bottom: 0; }
 </style>
 </head>
 <body>
@@ -183,22 +192,35 @@ table.sheet { width: 100%; border-collapse: collapse; min-width: 640px; }
 
 
 <div class="wrap" id="appWrap" style="display:none;">
-  <div class="welcome"><h1>Broadsheet</h1><p>Enter your students' Test and Exam scores. Their report cards fill in by themselves.</p></div>
+  <div class="welcome"><h1>Broadsheet</h1><p>This is where you type in each student's scores for one subject. Nothing else is needed from you here — once you type a score, it is saved by itself and used to build that student's report card automatically.</p></div>
+
+  <div class="card guide-card" id="guideCard">
+    <button type="button" class="guide-close" id="guideClose" aria-label="Hide this guide">&times;</button>
+    <h2 class="guide-title">How to use this page</h2>
+    <ol class="guide-steps">
+      <li><b>Pick a class and subject</b> from the dropdown below. If you teach more than one subject or class, you will see each one listed separately there.</li>
+      <li><b>Type each student's score</b> in the Test box and/or the Exam box. You do not need to fill in a remark — that box is optional.</li>
+      <li><b>You never need to press Save.</b> A couple of seconds after you stop typing, the page saves it for you. Watch the small text above the table — it will say <i>"Saving…"</i> and then <i>"All changes saved"</i>.</li>
+      <li><b>Tip:</b> after typing a score, press <b>Enter</b> on your keyboard to jump straight down to the same box for the next student — this is the fastest way to go down the whole class.</li>
+    </ol>
+  </div>
 
   <div class="card ctl">
-    <label for="asgSelect">Class, subject and term</label>
+    <label for="asgSelect">1. Choose the class, subject and term you want to enter scores for</label>
     <select id="asgSelect"></select>
     <div class="chips" id="chips"></div>
   </div>
 
   <div class="bar">
-    <span class="state" id="saveState">&nbsp;</span>
+    <span class="state" id="saveState">Not saving yet — start typing a score below</span>
     <span style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button type="button" class="btn-small" id="cbtBtn">Fill from a CBT exam</button>
-      <button type="button" class="btn-small" id="csvBtn">Export CSV</button>
-      <button type="button" class="btn-small" id="printBtn">Print</button>
+      <button type="button" class="btn-small" id="cbtBtn" title="Only use this if you already gave this class a computer-based test (CBT) for this subject">Fill from a CBT exam</button>
+      <button type="button" class="btn-small" id="csvBtn" title="Download these scores as a spreadsheet file">Export CSV</button>
+      <button type="button" class="btn-small" id="printBtn" title="Print this score sheet on paper">Print</button>
     </span>
   </div>
+
+  <p class="table-hint">2. Type a score for each student below. Test is out of <span id="hTestInline">40</span>, Exam is out of <span id="hExamInline">60</span> — these are set by your school and cannot be changed here.</p>
 
   <div class="sheet-wrap">
     <table class="sheet">
@@ -206,8 +228,14 @@ table.sheet { width: 100%; border-collapse: collapse; min-width: 640px; }
       <tbody id="rows"></tbody>
     </table>
   </div>
-  <p class="empty-note" id="emptyNote" hidden>There are no admitted students in this class yet.</p>
-  <p class="empty-note" id="noAsg" hidden>You have no subjects assigned yet. Ask the school office to assign you to a class and subject for this term.</p>
+  <div class="empty-note" id="emptyNote" hidden>
+    <p><b>There are no admitted students in this class yet.</b></p>
+    <p>This is not something you can fix from this page — it means the school office has not yet added or admitted any pupils into this class. Please tell your school administrator, and come back once they have.</p>
+  </div>
+  <div class="empty-note" id="noAsg" hidden>
+    <p><b>You have not been assigned to teach any subject yet.</b></p>
+    <p>Before you can enter scores, your school administrator needs to assign you to a class, subject and term on the Academics page. Please ask them to do this, then reload this page.</p>
+  </div>
 </div>
 
 <div id="loadingState" class="loading">Loading your broadsheet…</div>
@@ -279,6 +307,10 @@ table.sheet { width: 100%; border-collapse: collapse; min-width: 640px; }
   function setState(text, kind) { const el = $('saveState'); el.textContent = text || '\u00a0'; el.className = 'state' + (kind ? ' ' + kind : '') }
   const blank = () => ({ test: null, exam: null, remark: '' })
 
+  // the step-by-step guide can be hidden once a teacher is used to the page, and stays hidden next time
+  try { if (localStorage.getItem('bs_guide_hidden') === '1') $('guideCard').hidden = true } catch (e) {}
+  $('guideClose').addEventListener('click', () => { $('guideCard').hidden = true; try { localStorage.setItem('bs_guide_hidden', '1') } catch (e) {} })
+
   async function init() {
     const { data: { session } } = await supabase.auth.getSession()
     if (!session) { goLogin(); return }
@@ -308,6 +340,7 @@ table.sheet { width: 100%; border-collapse: collapse; min-width: 640px; }
   async function loadSheet(asgId) {
     cur = asgs.find(a => a.id === asgId)
     $('hTest').textContent = 'out of ' + maxima.test; $('hExam').textContent = 'out of ' + maxima.exam; $('hTotal').textContent = 'out of ' + (maxima.test + maxima.exam)
+    $('hTestInline').textContent = maxima.test; $('hExamInline').textContent = maxima.exam
     const [stu, sc] = await Promise.all([
       supabase.from('students').select('id, surname, other_names, admission_number').eq('class_id', cur.class_id).eq('admission_status', 'admitted'),
       supabase.from('broadsheet_scores').select('student_id, test_score, exam_score, remark').eq('term_id', cur.term_id).eq('subject_id', cur.subject_id).eq('class_id', cur.class_id)
@@ -318,7 +351,7 @@ table.sheet { width: 100%; border-collapse: collapse; min-width: 640px; }
     scores = {}; dirty.clear()
     students.forEach(s => { scores[s.id] = blank() })
     ;(sc.data || []).forEach(r => { scores[r.student_id] = { test: r.test_score, exam: r.exam_score, remark: r.remark || '' } })
-    renderRows(); setState('')
+    renderRows(); setState('No changes yet — type a score below and it will save by itself.')
   }
 
   function renderRows() {
