@@ -343,6 +343,21 @@ tr:nth-child(4n+2) .av { background: linear-gradient(135deg, var(--maroon), #c04
 .medal.m1 { background: linear-gradient(135deg, #F7D774, #D9A62B); color: #4a3200; } .medal.m2 { background: linear-gradient(135deg, #E7EAF1, #B8BFD0); color: #2c3345; } .medal.m3 { background: linear-gradient(135deg, #EDB98A, #C9824A); color: #4a2610; }
 .guide-card { border-radius: 20px; background: linear-gradient(135deg, #EEF1FC, #FBF6E8); border: 1px solid #DCE2F5; }
 @media print { .av, .chipst .pg, .sheet td.tot .mb { display: none !important; } .sheet td.nm, .sheet thead th:nth-child(2) { position: static; box-shadow: none; } .g { background: none !important; color: #000 !important; box-shadow: none !important; } }
+
+.toolbar-card { background: linear-gradient(180deg, #ffffff, #fbfcff); }
+.tc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.tc-title { font-family: var(--serif); font-size: 17px; color: var(--navy); }
+.tc-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+.tc-field { flex: 1; min-width: 220px; }
+.tc-field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 6px; }
+.tc-field select { border-radius: 12px; box-shadow: var(--shadow-1); border-color: #E3E7F2; }
+.tc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.icon-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #E3E7F2; background: #fff; color: var(--navy); font-size: 13px; font-weight: 700; box-shadow: var(--shadow-1); transition: transform .15s var(--ease), box-shadow .15s, border-color .15s, background .15s; cursor: pointer; }
+.icon-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+.icon-btn:hover { border-color: var(--gold); background: #FFFBF0; transform: translateY(-1px); box-shadow: var(--shadow-2); }
+.icon-btn:active { transform: translateY(0); }
+@media (max-width: 560px) { .icon-btn span { display: none; } .icon-btn { padding: 0 11px; } }
+.guide-card { margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -364,6 +379,25 @@ tr:nth-child(4n+2) .av { background: linear-gradient(135deg, var(--maroon), #c04
 <div class="wrap" id="appWrap" style="display:none;">
   <div class="welcome"><h1>Broadsheet</h1><p>This is where you type in each student's scores for one subject. Nothing else is needed from you here — once you type a score, it is saved by itself and used to build that student's report card automatically.</p></div>
 
+  <div class="card ctl toolbar-card">
+    <div class="tc-head">
+      <h2 class="tc-title">Select a class &amp; subject</h2>
+      <span class="state" id="saveState">Not saving yet — start typing a score below</span>
+    </div>
+    <div class="tc-row">
+      <div class="tc-field">
+        <label for="asgSelect">Class, subject and term</label>
+        <select id="asgSelect"></select>
+      </div>
+      <div class="tc-actions">
+        <button type="button" class="icon-btn" id="cbtBtn" title="Only use this if you already gave this class a computer-based test (CBT) for this subject"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span>CBT fill</span></button>
+        <button type="button" class="icon-btn" id="csvBtn" title="Download these scores as a spreadsheet file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Export</span></button>
+        <button type="button" class="icon-btn" id="printBtn" title="Print this score sheet on paper"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>Print</span></button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
   <div class="card guide-card" id="guideCard">
     <button type="button" class="guide-close" id="guideClose" aria-label="Hide this guide">&times;</button>
     <h2 class="guide-title">How to use this page</h2>
@@ -373,21 +407,6 @@ tr:nth-child(4n+2) .av { background: linear-gradient(135deg, var(--maroon), #c04
       <li><b>You never need to press Save.</b> A couple of seconds after you stop typing, the page saves it for you. Watch the small text above the table — it will say <i>"Saving…"</i> and then <i>"All changes saved"</i>.</li>
       <li><b>Tip:</b> after typing a score, press <b>Enter</b> on your keyboard to jump straight down to the same box for the next student — this is the fastest way to go down the whole class.</li>
     </ol>
-  </div>
-
-  <div class="card ctl">
-    <label for="asgSelect">1. Choose the class, subject and term you want to enter scores for</label>
-    <select id="asgSelect"></select>
-    <div class="chips" id="chips"></div>
-  </div>
-
-  <div class="bar">
-    <span class="state" id="saveState">Not saving yet — start typing a score below</span>
-    <span style="display:flex; gap:8px; flex-wrap:wrap;">
-      <button type="button" class="btn-small" id="cbtBtn" title="Only use this if you already gave this class a computer-based test (CBT) for this subject">Fill from a CBT exam</button>
-      <button type="button" class="btn-small" id="csvBtn" title="Download these scores as a spreadsheet file">Export CSV</button>
-      <button type="button" class="btn-small" id="printBtn" title="Print this score sheet on paper">Print</button>
-    </span>
   </div>
 
   <p class="table-hint">2. Type a score for each student below. Test is out of <span id="hTestInline">40</span>, Exam is out of <span id="hExamInline">60</span> — these are set by your school and cannot be changed here.</p>
