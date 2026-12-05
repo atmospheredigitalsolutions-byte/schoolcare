@@ -358,6 +358,64 @@ tr:nth-child(4n+2) .av { background: linear-gradient(135deg, var(--maroon), #c04
 .icon-btn:active { transform: translateY(0); }
 @media (max-width: 560px) { .icon-btn span { display: none; } .icon-btn { padding: 0 11px; } }
 .guide-card { margin-top: 2px; }
+
+/* ===== BROADSHEET v3: entry-first, premium layout ===== */
+:root { --badge-safe: 104px; }
+.wrap { max-width: 1180px; padding-bottom: calc(var(--badge-safe) + 40px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 1000px) { .wrap { padding: 28px 40px calc(var(--badge-safe) + 40px); } .msg { bottom: calc(var(--badge-safe) + 8px); } }
+.msg { bottom: calc(var(--badge-safe) + 8px); }
+
+/* slimmer header so the inputs sit higher on screen */
+.welcome { padding: 20px 26px; margin-bottom: 16px; border-radius: 22px; }
+.welcome h1 { font-size: clamp(22px, 3vw, 28px); margin-bottom: 2px; }
+.welcome p { font-size: 14px; max-width: 72ch; }
+
+/* selector + live stats in one card */
+.toolbar-card { padding: 18px 20px; gap: 16px; border-radius: 24px; }
+.tc-head { margin: 0; }
+.state { padding: 6px 12px; border-radius: 999px; background: #F3F5FB; font-size: 12.5px; }
+.chips { grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 0; }
+@media (max-width: 559px) { .chips { grid-template-columns: repeat(2, 1fr); } }
+.chipst { padding: 10px 14px 12px; border-radius: 14px; background: #F7F8FD; box-shadow: none; border-color: transparent; }
+.chipst b { font-size: 22px; }
+
+/* how-to: four quick steps in a row */
+.guide-card { padding: 14px 18px 16px; margin-bottom: 18px; }
+.guide-title { font-size: 15px; margin-bottom: 10px; }
+.guide-steps { list-style: none; counter-reset: s; padding: 0; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.guide-steps li { counter-increment: s; position: relative; background: rgba(255,255,255,.72); border-radius: 14px; padding: 12px 14px 12px 48px; font-size: 13px; line-height: 1.45; }
+.guide-steps li::before { content: counter(s); position: absolute; left: 13px; top: 12px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: #fff; font-size: 12px; font-weight: 700; }
+
+/* the score-entry card: raised, framed, scrolls inside itself */
+.entry { position: relative; overflow: hidden; background: #fff; border-radius: 28px; border: 1px solid rgba(16,27,61,.08);
+  box-shadow: 0 2px 4px rgba(16,27,61,.06), 0 36px 70px -28px rgba(16,27,61,.5), 0 0 0 6px rgba(255,255,255,.55); }
+.entry::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; z-index: 6; background: linear-gradient(90deg, var(--maroon), var(--gold-soft)); }
+.entry-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 22px 24px 14px; background: linear-gradient(180deg, #fff, #FAFBFE); }
+.entry-title { font-size: 19px; color: var(--navy); font-weight: 700; }
+.entry-head .table-hint { margin: 2px 0 0; padding: 0; font-size: 13px; }
+.entry-key { font-size: 12.5px; color: var(--muted); background: #F3F5FB; border-radius: 999px; padding: 6px 12px; }
+.entry-key kbd { font: 700 11.5px var(--sans); color: var(--navy); background: #fff; border: 1px solid #D6DAE6; border-bottom-width: 2px; border-radius: 6px; padding: 1px 7px; margin-right: 4px; }
+.entry .sheet-wrap { border: none; border-radius: 0; box-shadow: none; background: transparent; max-height: calc(100dvh - 220px); min-height: 300px; overflow: auto; overscroll-behavior: contain; }
+.entry .sheet thead th { top: 0; z-index: 3; }
+.entry .sheet thead th:nth-child(2) { z-index: 5; }
+
+/* bigger, calmer inputs */
+.sheet input.sc { width: 88px; min-height: 46px; font-size: 16px; font-weight: 700; background: #F3F5FB; border-radius: 12px; }
+.sheet input.rm { min-height: 46px; font-size: 15px; }
+.sheet input.sc::-webkit-outer-spin-button, .sheet input.sc::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.sheet input.sc { -moz-appearance: textfield; appearance: textfield; }
+.sheet input.sc:focus, .sheet input.rm:focus { background: #fff; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(185,139,42,.22); }
+.sheet tbody tr:focus-within td { background: #FFFBF0; }
+.sheet tbody tr:focus-within td:first-child { box-shadow: inset 4px 0 0 var(--gold); }
+.sheet td.nm { min-width: 170px; }
+.sheet td.nm .nt { font-size: 14.5px; }
+@media (max-width: 639px) { .av { display: none; } .sheet td.nm { min-width: 130px; } .entry { border-radius: 22px; } .entry-head { padding: 20px 18px 12px; } .entry-key { display: none; } }
+
+/* empty states: hide the blank table */
+.entry:has(+ #emptyNote:not([hidden])) .sheet-wrap { display: none; }
+.entry:has(~ #noAsg:not([hidden])) { display: none; }
+
+@media print { .entry { box-shadow: none; border: none; border-radius: 0; } .entry::before, .entry-head { display: none; } .entry .sheet-wrap { max-height: none; overflow: visible; } }
 </style>
 </head>
 <body>
@@ -409,14 +467,21 @@ tr:nth-child(4n+2) .av { background: linear-gradient(135deg, var(--maroon), #c04
     </ol>
   </div>
 
-  <p class="table-hint">2. Type a score for each student below. Test is out of <span id="hTestInline">40</span>, Exam is out of <span id="hExamInline">60</span> — these are set by your school and cannot be changed here.</p>
-
+  <section class="entry" aria-label="Score entry">
+  <header class="entry-head">
+    <div>
+      <h2 class="entry-title">Enter scores</h2>
+      <p class="table-hint">Test is out of <span id="hTestInline">40</span> and Exam is out of <span id="hExamInline">60</span>. Your school sets these, so they can't be changed here.</p>
+    </div>
+    <span class="entry-key"><kbd>Enter</kbd> moves to the next student</span>
+  </header>
   <div class="sheet-wrap">
     <table class="sheet">
       <thead><tr><th>#</th><th>Student</th><th>Test<small id="hTest"></small></th><th>Exam<small id="hExam"></small></th><th>Total<small id="hTotal"></small></th><th>Grade</th><th>Pos.</th><th>Remark (optional)</th><th></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
+  </section>
   <div class="empty-note" id="emptyNote" hidden>
     <p><b>There are no admitted students in this class yet.</b></p>
     <p>This is not something you can fix from this page — it means the school office has not yet added or admitted any pupils into this class. Please tell your school administrator, and come back once they have.</p>

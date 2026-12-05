@@ -438,6 +438,35 @@ body:has(#loginForm) .back-link { border-top: 1px solid var(--border); }
 .stats .stat strong { font-weight: 800; }
 .edit { border-radius: var(--radius); }
 .tags .tag { box-shadow: none; }
+
+/* ---------- Dashboard: attention strip + grouped modules ---------- */
+.dx-attn { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 22px; }
+.dx-card { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: var(--radius); background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.dx-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--navy-2); }
+.dx-num { font-family: var(--sans); font-weight: 800; font-size: 36px; letter-spacing: -.03em; line-height: 1; color: var(--muted); min-width: 44px; font-variant-numeric: tabular-nums; }
+.dx-txt { flex: 1; min-width: 0; }
+.dx-txt strong { display: block; font-size: 15.5px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+.dx-txt span { font-size: 13px; color: var(--muted); }
+.dx-go { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--navy-tint); color: var(--navy); flex-shrink: 0; transition: transform .2s; }
+.dx-go svg { width: 17px; height: 17px; }
+.dx-card:hover .dx-go { transform: translateX(3px); }
+.dx-card.has { border-color: #E7CF8E; background: linear-gradient(135deg, #FFFBEF, #FFF5DB); box-shadow: inset 4px 0 0 var(--gold), var(--shadow-sm); }
+.dx-card.has .dx-num { color: var(--maroon); }
+.dx-card.has .dx-txt span { color: var(--amber-text); font-weight: 600; }
+.dx-card.has .dx-go { background: var(--gold); color: #fff; }
+.dx-sec { margin-top: 30px; }
+.dx-sec h2 { display: flex; align-items: center; gap: 14px; font-size: 19px; color: var(--navy); margin: 0 0 14px; }
+.dx-sec h2::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.dx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dx-tile { display: flex; flex-direction: column; gap: 4px; padding: 16px; min-height: 120px; border-radius: var(--radius); background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.dx-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--navy-2); }
+.dx-ico { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: var(--navy-tint); color: var(--navy); margin-bottom: 8px; }
+.dx-ico svg { width: 21px; height: 21px; }
+.dx-tile:hover .dx-ico { background: var(--navy); color: #fff; }
+.dx-tile strong { font-size: 15.5px; font-weight: 700; color: var(--navy); line-height: 1.25; }
+.dx-tile .d { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+@media (min-width: 640px) { .dx-attn { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 760px) { .dx-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
 </style>
 </head>
 <body>
@@ -461,21 +490,94 @@ body:has(#loginForm) .back-link { border-top: 1px solid var(--border); }
     <p>Here's what's happening at your school right now.</p>
   </div>
 
-  <div class="stat-grid">
-    <div class="stat-card highlight"><strong id="statPending">—</strong><span>Pending Enrollments</span></div>
-    <div class="stat-card"><strong id="statStudents">—</strong><span>Admitted Students</span></div>
-    <div class="stat-card"><strong id="statTeachers">—</strong><span>Teachers</span></div>
-    <div class="stat-card"><strong id="statStaff">—</strong><span>Total Staff</span></div>
+  <div class="dx-attn">
+    <a href="/admin/enrollments.html" class="dx-card" id="attnEnrollCard">
+      <span class="dx-num" id="attnEnroll">—</span>
+      <span class="dx-txt"><strong>Student applications</strong><span id="attnEnrollSub">Checking…</span></span>
+      <span class="dx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+    </a>
+    <a href="/admin/staff.html" class="dx-card" id="attnStaffCard">
+      <span class="dx-num" id="attnStaff">—</span>
+      <span class="dx-txt"><strong>Teacher applications</strong><span id="attnStaffSub">Checking…</span></span>
+      <span class="dx-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+    </a>
   </div>
 
-  <div class="card">
-    <h2>Quick Links</h2>
-    <div class="quick-links">
-      <a href="/admin/enrollments.html" class="quick-link">Review Pending Enrollments <span class="arrow">→</span></a>
-      <a href="/admin/staff.html" class="quick-link">Add or Manage Staff <span class="arrow">→</span></a>
-      <a href="/admin/students.html" class="quick-link">View Student Directory <span class="arrow">→</span></a>
-      <a href="/admin/fees.html" class="quick-link">Manage School Fees <span class="arrow">→</span></a>
-      <a href="/admin/academics.html" class="quick-link">Classes &amp; Subjects <span class="arrow">→</span></a>
+  <div class="stat-grid">
+    <div class="stat-card highlight"><strong id="statStudents">—</strong><span>Admitted students</span></div>
+    <div class="stat-card"><strong id="statTeachers">—</strong><span>Teachers</span></div>
+    <div class="stat-card"><strong id="statParents">—</strong><span>Parents</span></div>
+    <div class="stat-card"><strong id="statAdmins">—</strong><span>Administrators</span></div>
+  </div>
+
+  <div class="dx-sec">
+    <h2>People</h2>
+    <div class="dx-grid">
+      <a href="/admin/enrollments.html" class="dx-tile">
+        <span class="dx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></span>
+        <strong>Enrollments</strong>
+        <span class="d">Review new applications</span>
+      </a>
+      <a href="/admin/students.html" class="dx-tile">
+        <span class="dx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <strong>Students</strong>
+        <span class="d">Student directory</span>
+      </a>
+      <a href="/admin/learners.html" class="dx-tile">
+        <span class="dx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <strong>Learners</strong>
+        <span class="d">Learner records</span>
+      </a>
+      <a href="/admin/staff.html" class="dx-tile">
+        <span class="dx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg></span>
+        <strong>Staff</strong>
+        <span class="d">Teachers and admins</span>
+      </a>
+      <a href="/admin/accounts.html" class="dx-tile">
+        <span class="dx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M16 7l3 3M14 9l2 2"/></svg></span>
+        <strong>Logins</strong>
+        <span class="d">Student and parent logins</span>
+      </a>
+      <a href="/admin/lookup.html" class="dx-tile">
+        <span class="dx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></span>
+        <strong>Lookup</strong>
+        <span class="d">Quick search</span>
+      </a>
+    </div>
+  </div>
+  <div class="dx-sec">
+    <h2>Academics</h2>
+    <div class="dx-grid">
+      <a href="/admin/academics.html" class="dx-tile">
+        <span class="dx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+        <strong>Academics</strong>
+        <span class="d">Classes, subjects and terms</span>
+      </a>
+      <a href="/admin/broadsheet.html" class="dx-tile">
+        <span class="dx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg></span>
+        <strong>Broadsheet</strong>
+        <span class="d">Class score sheets</span>
+      </a>
+      <a href="/admin/report-cards.html" class="dx-tile">
+        <span class="dx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg></span>
+        <strong>Report cards</strong>
+        <span class="d">Termly reports</span>
+      </a>
+    </div>
+  </div>
+  <div class="dx-sec">
+    <h2>Money</h2>
+    <div class="dx-grid">
+      <a href="/admin/invoices.html" class="dx-tile">
+        <span class="dx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/></svg></span>
+        <strong>Invoices</strong>
+        <span class="d">Billing</span>
+      </a>
+      <a href="/admin/fees.html" class="dx-tile">
+        <span class="dx-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+        <strong>Fees</strong>
+        <span class="d">Fee structure</span>
+      </a>
     </div>
   </div>
 </div>
@@ -529,16 +631,34 @@ body:has(#loginForm) .back-link { border-top: 1px solid var(--border); }
     document.getElementById('welcomeName').textContent = 'Welcome, ' + (userRow?.full_name || 'Admin')
 
     const schoolId = membership.school_id
+    const $ = (id) => document.getElementById(id)
 
-    const { count: pendingCount } = await supabase.from('students').select('*', { count: 'exact', head: true }).eq('school_id', schoolId).eq('admission_status', 'pending')
-    const { count: studentCount } = await supabase.from('students').select('*', { count: 'exact', head: true }).eq('school_id', schoolId).eq('admission_status', 'admitted')
-    const { count: teacherCount } = await supabase.from('teachers').select('*', { count: 'exact', head: true }).eq('school_id', schoolId)
-    const { count: staffCount } = await supabase.from('school_members').select('*', { count: 'exact', head: true }).eq('school_id', schoolId)
+    const count = (table, apply) => apply(supabase.from(table).select('*', { count: 'exact', head: true }).eq('school_id', schoolId))
+    const [pendingEnroll, admitted, teachers, parents, admins, pendingStaff] = await Promise.all([
+      count('students', q => q.eq('admission_status', 'pending')),
+      count('students', q => q.eq('admission_status', 'admitted')),
+      count('teachers', q => q),
+      count('school_members', q => q.eq('role', 'parent')),
+      count('school_members', q => q.in('role', ['school_admin', 'super_admin'])),
+      count('school_members', q => q.eq('role', 'pending'))
+    ])
 
-    document.getElementById('statPending').textContent = pendingCount ?? 0
-    document.getElementById('statStudents').textContent = studentCount ?? 0
-    document.getElementById('statTeachers').textContent = teacherCount ?? 0
-    document.getElementById('statStaff').textContent = staffCount ?? 0
+    // a failed query shows a dash, never a misleading 0
+    const val = (r) => (r && !r.error && r.count != null) ? r.count : null
+    const show = (id, r) => { const v = val(r); $(id).textContent = v ?? '—' }
+    show('statStudents', admitted)
+    show('statTeachers', teachers)
+    show('statParents', parents)
+    show('statAdmins', admins)
+
+    const attention = (cardId, numId, subId, r) => {
+      const v = val(r)
+      $(numId).textContent = v ?? '—'
+      $(cardId).classList.toggle('has', v > 0)
+      $(subId).textContent = v == null ? 'Could not load' : v > 0 ? v + ' waiting for review' : 'Nothing waiting'
+    }
+    attention('attnEnrollCard', 'attnEnroll', 'attnEnrollSub', pendingEnroll)
+    attention('attnStaffCard', 'attnStaff', 'attnStaffSub', pendingStaff)
 
     document.getElementById('loadingState').style.display = 'none'
     document.getElementById('appWrap').style.display = 'block'

@@ -442,6 +442,64 @@ body:has(#loginForm) .back-link { border-top: 1px solid var(--border); }
 .stats .stat strong { font-weight: 800; }
 .edit { border-radius: var(--radius); }
 .tags .tag { box-shadow: none; }
+
+/* ---------- Staff page: accounts layout ---------- */
+.sx-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px; }
+.sx-stat { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 6px 12px; text-align: center; box-shadow: var(--shadow-sm); }
+.sx-stat strong { display: block; font-family: var(--sans); font-size: 24px; font-weight: 800; letter-spacing: -.03em; color: var(--navy); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.sx-stat span { font-size: 12px; color: var(--muted); font-weight: 600; }
+.sx-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.sx-head h2 { margin: 0 !important; }
+.sx-count { font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--amber-tint); color: var(--amber-text); }
+.sx-pending { border-left: 4px solid var(--gold); }
+.sx-hint { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin-bottom: 14px; }
+.sx-tools { display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px; }
+.sx-chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; margin: 0 -2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.sx-chips::-webkit-scrollbar { display: none; }
+.sx-chip { flex-shrink: 0; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--navy); font-weight: 600; font-size: 13.5px; box-shadow: var(--shadow-sm); transition: background .15s, border-color .15s; }
+.sx-chip:hover { border-color: var(--navy-2); background: var(--navy-tint); }
+.sx-chip .n { margin-left: 6px; opacity: .6; font-variant-numeric: tabular-nums; }
+.sx-chip.on { background: linear-gradient(180deg, var(--navy-2), var(--navy)); color: #fff; border-color: var(--navy); }
+.sx-row { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; gap: 6px 12px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.sx-row:first-child { padding-top: 6px; }
+.sx-row:last-child { border-bottom: none; padding-bottom: 0; }
+.sx-avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; color: #fff; background: linear-gradient(135deg, var(--navy-2), var(--navy)); }
+.sx-avatar.admin { background: linear-gradient(135deg, var(--maroon), var(--maroon-dark)); }
+.sx-avatar.teacher { background: linear-gradient(135deg, #3A9650, #2A7A3C); }
+.sx-avatar.parent { background: linear-gradient(135deg, #CB9D31, #A57B1F); }
+.sx-avatar.pending, .sx-avatar.unlinked { background: linear-gradient(135deg, #9AA1B5, #7C849B); }
+.sx-main { min-width: 0; }
+.sx-name { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.3; overflow-wrap: anywhere; }
+.sx-email { font-size: 13px; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
+.sx-main .role-pill { display: inline-block; margin-top: 7px; }
+.sx-del { width: 40px; height: 40px; border-radius: 10px; border: 1px solid #EBC3BF; background: #fff; color: var(--red); display: flex; align-items: center; justify-content: center; transition: background .15s, border-color .15s; }
+.sx-del:hover { background: var(--red-tint); border-color: var(--red); }
+.sx-del svg { width: 18px; height: 18px; }
+.sx-you { font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: var(--green-tint); color: #14532D; align-self: start; margin-top: 5px; }
+.sx-actions { grid-column: 2 / -1; display: flex; gap: 10px; margin-top: 4px; }
+.sx-actions button { flex: 1; min-height: 44px; font-size: 14px; padding: 0 14px; }
+.sx-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: none; border: none; padding: 0; text-align: left; color: inherit; }
+.sx-toggle h2 { margin: 0 !important; }
+.sx-toggle .chev { width: 20px; height: 20px; color: var(--muted); transition: transform .2s; flex-shrink: 0; }
+.sx-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.sx-collapse { display: none; margin-top: 16px; }
+.sx-collapse.open { display: block; }
+.sx-overlay { position: fixed; inset: 0; z-index: 2500; display: none; align-items: flex-end; justify-content: center; background: rgba(10,19,48,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sx-overlay.open { display: flex; }
+.sx-modal { width: 100%; max-width: 460px; background: var(--paper); border-radius: 24px 24px 0 0; padding: 26px 22px calc(22px + env(safe-area-inset-bottom, 0px)); box-shadow: var(--shadow-lg); animation: mdRise .25s cubic-bezier(.22,1,.36,1); }
+.sx-modal h3 { font-size: 20px; color: var(--navy); margin-bottom: 14px; }
+.sx-who { background: var(--cream); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+.sx-who strong { display: block; font-size: 15px; color: var(--ink); overflow-wrap: anywhere; }
+.sx-who span { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.sx-modal p { font-size: 14px; color: var(--muted); line-height: 1.55; margin-bottom: 6px; }
+.sx-modal p.warn { color: #8D1D17; font-weight: 700; }
+.sx-modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+.sx-modal-actions button { flex: 1; min-height: 48px; font-size: 15px; padding: 0 14px; }
+@media (min-width: 600px) {
+  .sx-overlay { align-items: center; padding: 20px; }
+  .sx-modal { border-radius: 22px; }
+  .sx-stat strong { font-size: 28px; }
+}
 </style>
 </head>
 <body>
@@ -461,56 +519,87 @@ body:has(#loginForm) .back-link { border-top: 1px solid var(--border); }
 
 <div class="wrap" id="appWrap" style="display:none;">
   <div class="welcome">
-    <h1>Staff</h1>
-    <p>Add new staff and manage existing accounts.</p>
+    <h1>Staff &amp; accounts</h1>
+    <p>Everyone who can sign in to the school portal. Approve teacher applications, add staff, or remove test accounts.</p>
   </div>
 
-  <div class="steps-note">
-    <strong>Step 1:</strong> Create the login in <a href="https://supabase.com/dashboard" target="_blank">Supabase Dashboard</a> → Authentication → Add user, with their email and a temporary password.<br><br>
-    <strong>Step 2:</strong> Come back here, search their email, and assign their role below.
+  <div id="msgBox" class="msg"></div>
+
+  <div class="sx-summary">
+    <div class="sx-stat"><strong id="sumAdmin">0</strong><span>Admins</span></div>
+    <div class="sx-stat"><strong id="sumTeacher">0</strong><span>Teachers</span></div>
+    <div class="sx-stat"><strong id="sumParent">0</strong><span>Parents</span></div>
+    <div class="sx-stat"><strong id="sumStudent">0</strong><span>Students</span></div>
   </div>
 
-  <div class="card">
-    <h2>Add Staff Member</h2>
-    <div id="msgBox" class="msg"></div>
-    <div class="field-row">
-      <label for="searchEmail">Find by email</label>
-      <div class="search-row">
-        <input type="email" id="searchEmail" placeholder="their@email.com">
-        <button class="btn-find" id="findBtn">Find</button>
-      </div>
-    </div>
-
-    <div class="found-box" id="foundBox">
-      <div class="fname" id="foundName"></div>
-      <div class="femail" id="foundEmail"></div>
-      <div class="field-row">
-        <label for="fullNameInput">Full name</label>
-        <input type="text" id="fullNameInput" placeholder="Full name">
-      </div>
-      <div class="field-row">
-        <label for="roleSelect">Role</label>
-        <select id="roleSelect">
-          <option value="teacher">Teacher</option>
-          <option value="school_admin">School Admin</option>
-        </select>
-      </div>
-      <button class="btn-save" id="assignBtn">Assign Role</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Pending Applications</h2>
+  <div class="card" id="pendingCard">
+    <div class="sx-head"><h2>Pending applications</h2><span class="sx-count" id="pendingCount" style="display:none;">0</span></div>
     <div id="pendingList"></div>
   </div>
 
   <div class="card">
-    <h2>Current Staff</h2>
+    <div class="sx-head"><h2>All accounts</h2></div>
+    <div class="sx-tools">
+      <input type="text" id="listSearch" placeholder="Search by name or email" autocomplete="off" aria-label="Search accounts">
+      <div class="sx-chips" id="chips"></div>
+    </div>
     <div id="staffList"></div>
+  </div>
+
+  <div class="card" id="unlinkedCard" style="display:none;">
+    <div class="sx-head"><h2>Logins with no role</h2><span class="sx-count" id="unlinkedCount">0</span></div>
+    <p class="sx-hint">These logins exist but are not linked to any role at the school, for example a sign-up that did not finish. Delete the ones you don't need.</p>
+    <div id="unlinkedList"></div>
+  </div>
+
+  <div class="card">
+    <button type="button" class="sx-toggle" id="addToggle" aria-expanded="false" aria-controls="addPanel">
+      <h2>Add staff manually</h2>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="sx-collapse" id="addPanel">
+      <p class="sx-hint">Teachers can apply themselves at <strong>/signup.html</strong>. Use this to give a role to someone who already has a login, for example another administrator. To create a brand-new login, add the user in Supabase → Authentication first.</p>
+      <div class="field-row">
+        <label for="searchEmail">Find by email</label>
+        <div class="search-row">
+          <input type="email" id="searchEmail" placeholder="their@email.com">
+          <button type="button" class="btn-find" id="findBtn">Find</button>
+        </div>
+      </div>
+      <div class="found-box" id="foundBox">
+        <div class="fname" id="foundName"></div>
+        <div class="femail" id="foundEmail"></div>
+        <div class="field-row">
+          <label for="fullNameInput">Full name</label>
+          <input type="text" id="fullNameInput" placeholder="Full name">
+        </div>
+        <div class="field-row">
+          <label for="roleSelect">Role</label>
+          <select id="roleSelect">
+            <option value="teacher">Teacher</option>
+            <option value="school_admin">School Admin</option>
+          </select>
+        </div>
+        <button type="button" class="btn-save" id="assignBtn">Assign role</button>
+      </div>
+    </div>
   </div>
 </div>
 
 <div id="loadingState" class="loading">Loading…</div>
+
+<div class="sx-overlay" id="confirmModal" aria-hidden="true">
+  <div class="sx-modal" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+    <h3 id="cmTitle">Delete this account?</h3>
+    <div class="sx-who"><strong id="cmName"></strong><span id="cmEmail"></span></div>
+    <p id="cmNote"></p>
+    <p class="warn">This cannot be undone.</p>
+    <div class="sx-modal-actions">
+      <button type="button" class="btn-ghost" id="cmCancel">Cancel</button>
+      <button type="button" class="btn-danger" id="cmConfirm">Delete account</button>
+    </div>
+  </div>
+</div>
 
 <div class="nav-drawer" id="navDrawer">
   <div class="nav-drawer-top">
@@ -541,14 +630,43 @@ body:has(#loginForm) .back-link { border-top: 1px solid var(--border); }
   import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
   const supabase = createClient('https://txsmxpcnbbjubfpxtdrb.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InR4c214cGNuYmJqdWJmcHh0ZHJiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMDEwMjksImV4cCI6MjEwNTg3NzAyOX0.1hKfqjPMeqsMz_MG7fRLttcJapz_FOMTxNDHfp2DJso')
 
+  const $ = (id) => document.getElementById(id)
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+
   let schoolId = null
+  let myId = null
+  let myRole = null
   let foundUser = null
+  let members = []
+  let pending = []
+  let unlinked = []
+  let activeFilter = 'all'
+  let toDelete = null
+  let msgTimer = null
+
+  const ROLE_LABEL = { school_admin: 'School admin', super_admin: 'Super admin', teacher: 'Teacher', parent: 'Parent', student: 'Student' }
+  const groupOf = (role) => (role === 'school_admin' || role === 'super_admin') ? 'admin' : role
+  const DELETE_NOTE = {
+    teacher: 'They lose access straight away. Their teacher record and class assignments are removed.',
+    admin: 'They lose admin access straight away.',
+    parent: 'Their login is removed. The contact details saved on their child\'s record are kept.',
+    student: 'Their login is removed. The student\'s school record (admission details, scores and attendance) is kept.',
+    pending: 'The application is removed and their login is deleted. They can apply again later with the same email.',
+    unlinked: 'This login has no role at the school. It will be deleted.'
+  }
+  const TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>'
 
   function showMessage(text, type) {
-    const box = document.getElementById('msgBox')
+    const box = $('msgBox')
     box.textContent = text
     box.className = 'msg ' + type
-    setTimeout(() => { box.className = 'msg' }, 5000)
+    clearTimeout(msgTimer)
+    msgTimer = setTimeout(() => { box.className = 'msg' }, 5000)
+  }
+
+  function initials(name, email) {
+    const parts = String(name || email || '?').trim().split(/\s+/).filter(Boolean)
+    return (((parts[0] || '')[0] || '?') + ((parts[1] || '')[0] || '')).toUpperCase()
   }
 
   async function loadSchoolName() {
@@ -560,145 +678,277 @@ body:has(#loginForm) .back-link { border-top: 1px solid var(--border); }
     loadSchoolName()
     const { data: { session } } = await supabase.auth.getSession()
     if (!session) { window.location.href = '/admin/login.html'; return }
+    myId = session.user.id
 
-    const { data: membership } = await supabase.from('school_members').select('role, school_id').eq('user_id', session.user.id).single()
+    const { data: membership } = await supabase.from('school_members').select('role, school_id').eq('user_id', myId).single()
     if (!membership || !['school_admin', 'super_admin'].includes(membership.role)) { window.location.href = '/admin/login.html'; return }
     schoolId = membership.school_id
+    myRole = membership.role
 
-    await loadPendingList()
-    await loadStaffList()
+    await refreshAll()
 
-    document.getElementById('loadingState').style.display = 'none'
-    document.getElementById('appWrap').style.display = 'block'
+    $('loadingState').style.display = 'none'
+    $('appWrap').style.display = 'block'
   }
 
-  async function loadPendingList() {
-    const container = document.getElementById('pendingList')
-    const { data, error } = await supabase
-      .from('school_members')
-      .select('id, user_id, users(full_name, email)')
-      .eq('school_id', schoolId)
-      .eq('role', 'pending')
+  async function refreshAll() {
+    const [memberRes, userRes] = await Promise.all([
+      supabase.from('school_members').select('id, role, user_id, users(full_name, email)').eq('school_id', schoolId),
+      supabase.from('users').select('id, full_name, email')
+    ])
+    if (memberRes.error) { showMessage('Could not load accounts: ' + memberRes.error.message, 'error'); return }
 
-    if (error || !data || data.length === 0) {
-      container.innerHTML = '<p class="empty-note">No pending teacher applications right now.</p>'
+    const all = memberRes.data || []
+    pending = all.filter(m => m.role === 'pending')
+    members = all.filter(m => m.role !== 'pending')
+    const linked = new Set(all.map(m => m.user_id))
+    unlinked = (userRes.data || []).filter(u => !linked.has(u.id))
+
+    renderSummary()
+    renderPending()
+    renderChips()
+    renderList()
+    renderUnlinked()
+  }
+
+  const countGroup = (g) => members.filter(m => groupOf(m.role) === g).length
+
+  function renderSummary() {
+    $('sumAdmin').textContent = countGroup('admin')
+    $('sumTeacher').textContent = countGroup('teacher')
+    $('sumParent').textContent = countGroup('parent')
+    $('sumStudent').textContent = countGroup('student')
+  }
+
+  function renderPending() {
+    const list = $('pendingList')
+    const badge = $('pendingCount')
+    $('pendingCard').classList.toggle('sx-pending', pending.length > 0)
+    if (!pending.length) {
+      badge.style.display = 'none'
+      list.innerHTML = '<p class="empty-note" style="padding:18px 8px;">No pending teacher applications.</p>'
+      return
+    }
+    badge.style.display = ''
+    badge.textContent = pending.length + ' waiting'
+    list.innerHTML = pending.map(m => {
+      const name = m.users?.full_name || 'Unnamed'
+      const email = m.users?.email || ''
+      return `<div class="sx-row" data-id="${esc(m.id)}" data-user="${esc(m.user_id)}">
+        <div class="sx-avatar pending">${esc(initials(m.users?.full_name, email))}</div>
+        <div class="sx-main"><div class="sx-name">${esc(name)}</div><div class="sx-email">${esc(email)}</div></div>
+        <div></div>
+        <div class="sx-actions">
+          <button type="button" class="btn-admit" data-act="approve">Approve</button>
+          <button type="button" class="btn-reject" data-act="reject">Reject</button>
+        </div>
+      </div>`
+    }).join('')
+  }
+
+  function renderChips() {
+    const groups = [['all', 'All'], ['teacher', 'Teachers'], ['admin', 'Admins'], ['parent', 'Parents'], ['student', 'Students']]
+    $('chips').innerHTML = groups.map(([key, label]) =>
+      `<button type="button" class="sx-chip${activeFilter === key ? ' on' : ''}" data-filter="${key}">${label}<span class="n">${key === 'all' ? members.length : countGroup(key)}</span></button>`
+    ).join('')
+  }
+
+  function renderList() {
+    const q = $('listSearch').value.trim().toLowerCase()
+    let rows = members.slice()
+    if (activeFilter !== 'all') rows = rows.filter(m => groupOf(m.role) === activeFilter)
+    if (q) rows = rows.filter(m => ((m.users?.full_name || '') + ' ' + (m.users?.email || '')).toLowerCase().includes(q))
+
+    const order = { admin: 0, teacher: 1, parent: 2, student: 3 }
+    rows.sort((a, b) =>
+      (order[groupOf(a.role)] ?? 9) - (order[groupOf(b.role)] ?? 9) ||
+      (a.users?.full_name || '').localeCompare(b.users?.full_name || ''))
+
+    const list = $('staffList')
+    if (!rows.length) {
+      list.innerHTML = '<p class="empty-note" style="padding:22px 8px;">' + (q || activeFilter !== 'all' ? 'No accounts match.' : 'No accounts yet.') + '</p>'
       return
     }
 
-    container.innerHTML = data.map(m => `
-      <div class="staff-row" data-id="${m.id}" data-user="${m.user_id}">
-        <div>
-          <div class="name">${m.users?.full_name || 'Unnamed'}</div>
-          <div class="email">${m.users?.email || ''}</div>
+    list.innerHTML = rows.map(m => {
+      const g = groupOf(m.role)
+      const name = m.users?.full_name || 'Unnamed'
+      const email = m.users?.email || ''
+      const isMe = m.user_id === myId
+      const canDelete = !isMe && !(m.role === 'super_admin' && myRole !== 'super_admin')
+      let side = ''
+      if (isMe) side = '<span class="sx-you">You</span>'
+      else if (canDelete) side = `<button type="button" class="sx-del" data-act="delete" aria-label="Delete account of ${esc(name)}" title="Delete account">${TRASH}</button>`
+      return `<div class="sx-row" data-user="${esc(m.user_id)}">
+        <div class="sx-avatar ${esc(g)}">${esc(initials(m.users?.full_name, email))}</div>
+        <div class="sx-main">
+          <div class="sx-name">${esc(name)}</div>
+          <div class="sx-email">${esc(email)}</div>
+          <span class="role-pill">${esc(ROLE_LABEL[m.role] || m.role)}</span>
         </div>
-        <div style="display:flex; gap:8px; flex-shrink:0;">
-          <button type="button" class="btn-admit approve-btn" style="padding:9px 14px; font-size:13px;">Approve</button>
-          <button type="button" class="btn-reject reject-btn" style="padding:9px 14px; font-size:13px;">Reject</button>
-        </div>
-      </div>
-    `).join('')
-
-    container.querySelectorAll('.staff-row').forEach(row => {
-      const memberId = row.dataset.id
-      const userId = row.dataset.user
-      const approveBtn = row.querySelector('.approve-btn')
-      const rejectBtn = row.querySelector('.reject-btn')
-      approveBtn.addEventListener('click', () => { approveBtn.disabled = true; rejectBtn.disabled = true; approveTeacher(memberId, userId) })
-      rejectBtn.addEventListener('click', () => { approveBtn.disabled = true; rejectBtn.disabled = true; rejectApplication(memberId) })
-    })
+        ${side}
+      </div>`
+    }).join('')
   }
 
+  function renderUnlinked() {
+    const card = $('unlinkedCard')
+    if (!unlinked.length) { card.style.display = 'none'; return }
+    card.style.display = ''
+    $('unlinkedCount').textContent = unlinked.length
+    $('unlinkedList').innerHTML = unlinked.map(u => `
+      <div class="sx-row" data-user="${esc(u.id)}">
+        <div class="sx-avatar unlinked">${esc(initials(u.full_name, u.email))}</div>
+        <div class="sx-main"><div class="sx-name">${esc(u.full_name || 'Unnamed')}</div><div class="sx-email">${esc(u.email || '')}</div></div>
+        <button type="button" class="sx-del" data-act="delete" aria-label="Delete this login" title="Delete login">${TRASH}</button>
+      </div>`).join('')
+  }
+
+  /* ---------- approve / delete ---------- */
   async function approveTeacher(memberId, userId) {
     const { error: updateError } = await supabase.from('school_members').update({ role: 'teacher' }).eq('id', memberId)
-    if (updateError) { showMessage('Could not approve: ' + updateError.message, 'error'); await loadPendingList(); return }
+    if (updateError) { showMessage('Could not approve: ' + updateError.message, 'error'); await refreshAll(); return }
 
     await supabase.from('users').update({ role: 'teacher' }).eq('id', userId)
 
     const { data: existingTeacher } = await supabase.from('teachers').select('id').eq('user_id', userId).eq('school_id', schoolId).maybeSingle()
     if (!existingTeacher) {
       const res = await supabase.from('teachers').insert({ user_id: userId, school_id: schoolId })
-      if (res.error) { showMessage('Approved, but could not create the teacher record: ' + res.error.message, 'error') }
+      if (res.error) { showMessage('Approved, but could not create the teacher record: ' + res.error.message, 'error'); await refreshAll(); return }
     }
-
     showMessage('Teacher approved. They can sign in now.', 'success')
-    await loadPendingList()
-    await loadStaffList()
+    await refreshAll()
   }
 
-  async function rejectApplication(memberId) {
-    const { error } = await supabase.from('school_members').delete().eq('id', memberId)
-    if (error) { showMessage('Could not reject: ' + error.message, 'error'); await loadPendingList(); return }
-    showMessage('Application rejected.', 'success')
-    await loadPendingList()
+  function askDelete(rec) {
+    toDelete = rec
+    $('cmTitle').textContent = rec.kind === 'pending' ? 'Reject this application?' : 'Delete this account?'
+    $('cmName').textContent = rec.name || 'Unnamed account'
+    $('cmEmail').textContent = rec.email || ''
+    $('cmNote').textContent = DELETE_NOTE[rec.kind] || DELETE_NOTE.unlinked
+    const btn = $('cmConfirm')
+    btn.disabled = false
+    btn.textContent = rec.kind === 'pending' ? 'Reject and delete' : 'Delete account'
+    $('confirmModal').classList.add('open')
+    $('confirmModal').setAttribute('aria-hidden', 'false')
   }
 
-  async function loadStaffList() {
-    const container = document.getElementById('staffList')
-    const { data, error } = await supabase
-      .from('school_members')
-      .select('role, user_id, users(full_name, email)')
-      .eq('school_id', schoolId)
-      .neq('role', 'pending')
+  function closeModal() {
+    toDelete = null
+    $('confirmModal').classList.remove('open')
+    $('confirmModal').setAttribute('aria-hidden', 'true')
+  }
 
-    if (error || !data || data.length === 0) {
-      container.innerHTML = '<p class="empty-note">No staff records yet.</p>'
+  $('cmCancel').addEventListener('click', closeModal)
+  $('confirmModal').addEventListener('click', (e) => { if (e.target === $('confirmModal')) closeModal() })
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal() })
+
+  $('cmConfirm').addEventListener('click', async () => {
+    if (!toDelete) return
+    const rec = toDelete
+    const btn = $('cmConfirm')
+    btn.disabled = true
+    btn.textContent = 'Deleting…'
+
+    const { error } = await supabase.rpc('delete_user_account', { target_user: rec.userId })
+    closeModal()
+
+    if (error) {
+      const missing = error.code === 'PGRST202' || /could not find the function/i.test(error.message || '')
+      showMessage(missing ? 'Deleting accounts is not switched on yet. Run the delete-account SQL in Supabase first.' : error.message, 'error')
       return
     }
+    showMessage('Account deleted.', 'success')
+    await refreshAll()
+  })
 
-    container.innerHTML = data.map(m => `
-      <div class="staff-row">
-        <div>
-          <div class="name">${m.users?.full_name || 'Unnamed'}</div>
-          <div class="email">${m.users?.email || ''}</div>
-        </div>
-        <div class="role-pill">${(m.role || '').replace('_', ' ')}</div>
-      </div>
-    `).join('')
-  }
+  /* ---------- clicks ---------- */
+  $('pendingList').addEventListener('click', async (e) => {
+    const btn = e.target.closest('button[data-act]')
+    if (!btn) return
+    const row = btn.closest('.sx-row')
+    const userId = row.dataset.user
+    if (btn.dataset.act === 'approve') {
+      row.querySelectorAll('button').forEach(b => { b.disabled = true })
+      await approveTeacher(row.dataset.id, userId)
+    } else {
+      const m = pending.find(p => p.user_id === userId)
+      askDelete({ userId, name: m?.users?.full_name, email: m?.users?.email, kind: 'pending' })
+    }
+  })
 
-  document.getElementById('findBtn').addEventListener('click', async () => {
-    const email = document.getElementById('searchEmail').value.trim()
+  $('staffList').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-act="delete"]')
+    if (!btn) return
+    const userId = btn.closest('.sx-row').dataset.user
+    const m = members.find(x => x.user_id === userId)
+    if (!m) return
+    askDelete({ userId, name: m.users?.full_name, email: m.users?.email, kind: groupOf(m.role) })
+  })
+
+  $('unlinkedList').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-act="delete"]')
+    if (!btn) return
+    const userId = btn.closest('.sx-row').dataset.user
+    const u = unlinked.find(x => x.id === userId)
+    if (!u) return
+    askDelete({ userId, name: u.full_name, email: u.email, kind: 'unlinked' })
+  })
+
+  $('chips').addEventListener('click', (e) => {
+    const chip = e.target.closest('.sx-chip')
+    if (!chip) return
+    activeFilter = chip.dataset.filter
+    renderChips()
+    renderList()
+  })
+  $('listSearch').addEventListener('input', renderList)
+
+  /* ---------- add staff manually ---------- */
+  $('addToggle').addEventListener('click', () => {
+    const open = $('addPanel').classList.toggle('open')
+    $('addToggle').setAttribute('aria-expanded', String(open))
+  })
+
+  async function findUser() {
+    const email = $('searchEmail').value.trim().toLowerCase()
     if (!email) { showMessage('Enter an email to search.', 'error'); return }
 
     const { data, error } = await supabase.from('users').select('id, full_name, email').eq('email', email).maybeSingle()
-
     if (error || !data) {
-      showMessage('No account found with that email. Create the login in Supabase Dashboard first.', 'error')
-      document.getElementById('foundBox').classList.remove('show')
+      showMessage('No account found with that email. Create the login in Supabase first.', 'error')
+      $('foundBox').classList.remove('show')
       return
     }
-
     foundUser = data
-    document.getElementById('foundName').textContent = data.full_name || 'Unnamed account'
-    document.getElementById('foundEmail').textContent = data.email
-    document.getElementById('fullNameInput').value = data.full_name || ''
-    document.getElementById('foundBox').classList.add('show')
-  })
+    $('foundName').textContent = data.full_name || 'Unnamed account'
+    $('foundEmail').textContent = data.email
+    $('fullNameInput').value = data.full_name || ''
+    $('foundBox').classList.add('show')
+  }
+  $('findBtn').addEventListener('click', findUser)
+  $('searchEmail').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); findUser() } })
 
-  document.getElementById('assignBtn').addEventListener('click', async () => {
+  $('assignBtn').addEventListener('click', async () => {
     if (!foundUser) { showMessage('Search for a user first.', 'error'); return }
-    const btn = document.getElementById('assignBtn')
-    const fullName = document.getElementById('fullNameInput').value.trim()
-    const role = document.getElementById('roleSelect').value
+    if (foundUser.id === myId) { showMessage('You can\'t change your own role.', 'error'); return }
+
+    const btn = $('assignBtn')
+    const fullName = $('fullNameInput').value.trim()
+    const role = $('roleSelect').value
 
     btn.disabled = true
     btn.textContent = 'Saving…'
 
-    if (fullName) {
-      await supabase.from('users').update({ full_name: fullName, role: role }).eq('id', foundUser.id)
-    } else {
-      await supabase.from('users').update({ role: role }).eq('id', foundUser.id)
-    }
+    await supabase.from('users').update(fullName ? { full_name: fullName, role } : { role }).eq('id', foundUser.id)
 
     const { data: existingMembership } = await supabase.from('school_members').select('id').eq('user_id', foundUser.id).eq('school_id', schoolId).maybeSingle()
 
     let error
     if (existingMembership) {
-      const res = await supabase.from('school_members').update({ role }).eq('id', existingMembership.id)
-      error = res.error
+      error = (await supabase.from('school_members').update({ role }).eq('id', existingMembership.id)).error
     } else {
-      const res = await supabase.from('school_members').insert({ school_id: schoolId, user_id: foundUser.id, role })
-      error = res.error
+      error = (await supabase.from('school_members').insert({ school_id: schoolId, user_id: foundUser.id, role })).error
     }
 
     if (!error && role === 'teacher') {
@@ -710,17 +960,14 @@ body:has(#loginForm) .back-link { border-top: 1px solid var(--border); }
     }
 
     btn.disabled = false
-    btn.textContent = 'Assign Role'
+    btn.textContent = 'Assign role'
 
-    if (error) { showMessage('Could not assign role: ' + error.message, 'error') }
-    else {
-      showMessage('Role assigned successfully.', 'success')
-      document.getElementById('foundBox').classList.remove('show')
-      document.getElementById('searchEmail').value = ''
-      foundUser = null
-      await loadPendingList()
-      await loadStaffList()
-    }
+    if (error) { showMessage('Could not assign role: ' + error.message, 'error'); return }
+    showMessage('Role assigned.', 'success')
+    $('foundBox').classList.remove('show')
+    $('searchEmail').value = ''
+    foundUser = null
+    await refreshAll()
   })
 
   document.getElementById('signOutBtn').addEventListener('click', async () => {
